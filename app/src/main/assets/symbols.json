@@ -593,8 +593,10 @@
    "kind": "method",
    "in": "@BaseMode",
    "name": "Li",
-   "params": [],
-   "ret": "boolean"
+   "params": [
+    "java.lang.String"
+   ],
+   "ret": "void"
   },
   "BeautyModel": {
    "kind": "class",
@@ -630,7 +632,8 @@
   },
   "Lut3dData.paletteMode": {
    "kind": "method",
-   "in": "com.oplus.camera.common.utils.Lut3dDataManager",
+   "in": "ja.k0",
+   "name": "i0",
    "params": [
     "java.lang.String"
    ],
@@ -998,8 +1001,8 @@
   "FilterPresenter": {
    "kind": "class",
    "strings": [
-    "resetFilterList()",
-    "stopGetGradienter"
+    "updatePaletteLut3dParams, enable: ",
+    ", paletteFlagChanged: "
    ]
   },
   "FilterBeans.typeList": {
@@ -1684,6 +1687,7 @@
   "Lut3d.load": {
    "kind": "method",
    "in": "com.oplus.camera.common.utils.Lut3dDataManager",
+   "name": "f",
    "params": [
     "int",
     "int",
@@ -1691,24 +1695,25 @@
    ],
    "ret": "boolean",
    "strings": [
-    "initializeBasicToneEnv, init result "
+    "initializeBasicToneEnv, init failed!!!"
    ]
   },
   "Lut3d.mode": {
    "kind": "field",
    "in": "com.oplus.camera.common.utils.Lut3dDataManager",
-   "name": "P",
+   "name": "Q",
    "type": "java.lang.String"
   },
   "Lut3d.index": {
    "kind": "field",
    "in": "com.oplus.camera.common.utils.Lut3dDataManager",
-   "name": "M",
+   "name": "P",
    "type": "int"
   },
   "Lut3d.update": {
    "kind": "method",
    "in": "com.oplus.camera.common.utils.Lut3dDataManager",
+   "name": "p",
    "params": [],
    "ret": "void",
    "strings": [
@@ -2179,7 +2184,7 @@
   "ScaleBar.select": {
    "kind": "method",
    "in": "com.oplus.camera.coui.seekbar.HSScaleBar",
-   "name": "L",
+   "name": "M",
    "params": [
     "int",
     "boolean"
@@ -2189,7 +2194,7 @@
   "ScaleBar.scrollTo": {
    "kind": "method",
    "in": "com.oplus.camera.coui.seekbar.HSScaleBar",
-   "name": "G",
+   "name": "H",
    "params": [
     "int"
    ],
@@ -2496,7 +2501,7 @@
   "FilterPresenter.menus": {
    "kind": "field",
    "in": "@FilterPresenter",
-   "name": "P"
+   "name": "f186b"
   },
   "FilterMenuHolder": {
    "kind": "class",
