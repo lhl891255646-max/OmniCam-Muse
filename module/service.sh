@@ -218,3 +218,4 @@ restorecon -R "$CAM_ML"
 # runs at every boot-completed. post-fs-data.sh is idempotent (it
 # unmounts stale binds first).
 sh "$MODDIR/post-fs-data.sh"
+sh "$MODDIR/post-mount.sh"
