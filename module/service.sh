@@ -219,7 +219,7 @@ restorecon -R "$CAM_ML"
 # unmounts stale binds first).
 sh "$MODDIR/post-fs-data.sh"
 # bind the library this device has (X9/X10 backends are PMA110-only)
-for LIB in libBasicTonePhoto.so; do
+for LIB in libBasicTonePhoto.so libAlgoInterface.so; do
     S="$MODDIR/system/odm/lib64/$LIB"
     T="/odm/lib64/$LIB"
     [ -f "$S" ] && [ -f "$T" ] || continue
