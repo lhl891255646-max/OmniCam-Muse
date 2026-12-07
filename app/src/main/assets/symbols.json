@@ -1038,18 +1038,9 @@
   "FilterPresenter.styleCount": {
    "kind": "method",
    "in": "@FilterPresenter",
+   "name": "p2",
    "params": [],
-   "ret": "int",
-   "strings": [
-    "com.oplus.camera.feature.capture_params"
-   ],
-   "invokes": [
-    "@FilterPresenter.types",
-    "Ljava/util/List;->size()I"
-   ],
-   "notInvokes": [
-    "Ljava/lang/Math;->min(II)I"
-   ]
+   "ret": "int"
   },
   "FilterPresenter.rebuildVideo": {
    "kind": "method",
@@ -2326,12 +2317,13 @@
   "FilterPresenter.showMenu": {
    "kind": "method",
    "in": "@FilterPresenter",
+   "name": "j4",
    "params": [
     "boolean"
    ],
    "ret": "void",
-   "invokes": [
-    "@FilterMenu.show"
+   "strings": [
+    "FilterEffectMenu"
    ]
   },
   "BeautyUi": {
@@ -2611,14 +2603,11 @@
   "FilterPresenter.styleFilter": {
    "kind": "method",
    "in": "@FilterPresenter",
+   "name": "X1",
    "params": [],
    "ret": "int",
    "strings": [
     "com.oplus.camera.feature.capture_params"
-   ],
-   "invokes": [
-    "@FilterPresenter.styleCurrent",
-    "Ljava/lang/Math;->max(II)I"
    ]
   },
   "FilterPresenter.syncPalette": {
