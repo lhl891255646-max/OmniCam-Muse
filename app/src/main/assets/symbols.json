@@ -1175,11 +1175,9 @@
   },
   "FeaturePresenter.modeName": {
    "kind": "field",
-   "in": "@FeaturePresenter",
-   "type": "java.lang.String",
-   "readBy": [
-    "@FilterPresenter.softLightIndex"
-   ]
+   "in": "com.oplus.camera.feature.arch.mvp.u",
+   "name": "mModeName",
+   "type": "java.lang.String"
   },
   "FilterBeans": {
    "kind": "class",
