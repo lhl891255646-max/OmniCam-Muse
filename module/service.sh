@@ -217,7 +217,13 @@ restorecon -R "$CAM_ML"
 # module interference), so re-establish the /odm binds here: service.sh
 # runs at every boot-completed. post-fs-data.sh is idempotent (it
 # unmounts stale binds first).
-sh "$MODDIR/post-fs-data.sh"
+# adapted camera_unit_config only (PMA110 configs verified lethal on this device)
+S="$MODDIR/payload/camera_unit_config"
+T="/odm/etc/camera/config/camera_unit_config"
+[ -f "$S" ] && [ -f "$T" ] || exit 0
+chown root:root "$S"; chmod 0644 "$S"
+toybox chcon u:object_r:vendor_configs_file:s0 "$S" 2>/dev/null || true
+mount --bind "$S" "$T"
 # bind the library this device has (X9/X10 backends are PMA110-only)
 for LIB in libBasicTonePhoto.so libAlgoInterface.so; do
     S="$MODDIR/system/odm/lib64/$LIB"
