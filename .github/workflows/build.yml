@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          components: |
+            platform-tools
+            platforms;android-37
+            build-tools;37.0.0
+            ndk;29.0.14206865
+            cmake;3.22.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install --quiet numpy pycryptodome
+
+      - name: Create local.properties
+        run: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+
+      - name: Master colour catalog validation
+        run: python tools/mastercolor/check_catalog.py
+
+      - name: Gradle assembleRelease
+        run: ./gradlew :app:assembleRelease --console=plain
+
+      - name: Offline tests
+        run: bash tools/offline_tests/run.sh
+
+      - name: Module shell syntax check
+        run: bash -n module/post-fs-data.sh module/post-mount.sh module/service.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnicam-muse-apk
+          path: app/build/outputs/apk/release/
+          if-no-files-found: warn
