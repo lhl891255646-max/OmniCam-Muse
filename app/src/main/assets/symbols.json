@@ -374,14 +374,16 @@
   "FeatureManager.captureParams": {
    "kind": "method",
    "in": "@FeatureManager",
+   "name": "m",
    "params": [],
+   "ret": "ef.s",
    "strings": [
     "com.oplus.camera.feature.capture_params"
    ]
   },
   "CaptureParams": {
    "kind": "class",
-   "returnOf": "@FeatureManager.captureParams"
+   "name": "ef.s"
   },
   "GrChips": {
    "kind": "class",
