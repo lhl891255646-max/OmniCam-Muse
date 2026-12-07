@@ -2537,7 +2537,7 @@
   "FilterPresenter.palette": {
    "kind": "method",
    "in": "@FilterPresenter",
-   "name": "X3",
+   "name": "R2",
    "params": [],
    "ret": "boolean"
   },
