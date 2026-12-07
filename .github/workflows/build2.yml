@@ -3,7 +3,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [ ci/add-build-workflow, release ]
+    branches: [ ci/add-build-workflow ]
 
 jobs:
   build:
@@ -55,13 +55,12 @@ jobs:
           OMNICAM_KEYSTORE: port.keystore
           OMNICAM_STORE_PASSWORD: portstorepass
           OMNICAM_KEY_ALIAS: port
-          OMNICAM_KEY_PASSWORD: portstorepass
+          OMNICAM_KEY_PASSWORD: portkeypass
         run: |
           sed -i 's/\r$//' gradlew
           bash ./gradlew :app:assembleRelease --console=plain
 
-      - name: Offline tests (skipped: run.sh only exists on CI branches)
-        continue-on-error: true
+      - name: Offline tests
         run: bash tools/offline_tests/run.sh
 
       - name: Module shell syntax check
