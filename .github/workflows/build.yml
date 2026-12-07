@@ -1,0 +1,110 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ ci/add-build-workflow ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK
+        run: |
+          set -e
+          SDK="$HOME/android-sdk"
+          mkdir -p "$SDK/cmdline-tools"
+          curl -sSL -o cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q -o cmdtools.zip -d "$SDK/cmdline-tools"
+          mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0" \
+            "ndk;29.0.14206865" \
+            "cmake;3.22.1"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "sdk.dir=$SDK" > local.properties
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install --quiet numpy pycryptodome
+
+      - name: Set libxposed API path for offline tests
+        run: echo "LIBXPOSED_CP=$PWD/tools/libxposed/api-102.0.0.jar" >> "$GITHUB_ENV"
+
+      - name: Master colour catalog validation
+        run: python tools/mastercolor/check_catalog.py
+
+      - name: Gradle assembleRelease
+        env:
+          OMNICAM_KEYSTORE: port.keystore
+          OMNICAM_STORE_PASSWORD: portstorepass
+          OMNICAM_KEY_ALIAS: port
+          OMNICAM_KEY_PASSWORD: portkeypass
+        run: |
+          sed -i 's/\r$//' gradlew
+          bash ./gradlew :app:assembleRelease --console=plain
+
+      - name: Offline tests
+        run: bash tools/offline_tests/run.sh
+
+      - name: Module shell syntax check
+        run: |
+          sed -i 's/\r$//' module/post-fs-data.sh module/post-mount.sh module/service.sh
+          bash -n module/post-fs-data.sh module/post-mount.sh module/service.sh
+
+      - name: Sign APK and package KSU module
+        run: |
+          set -e
+          APKSIGNER="$ANDROID_HOME/build-tools/37.0.0/apksigner"
+          KEYSTORE="$PWD/port.keystore"
+          VERSION="Muse 1.0"
+          VERSION_CODE="100"
+          SIGNED_APK="app/build/outputs/apk/release/app-release.apk"
+          UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ -f "$SIGNED_APK" ]; then
+            BUILD_APK="$SIGNED_APK"
+          else
+            BUILD_APK="$UNSIGNED_APK"
+          fi
+          if [ -f "$KEYSTORE" ]; then
+            "$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias port               --ks-pass pass:portstorepass --key-pass pass:portstorepass               --out "$SIGNED_APK" "$BUILD_APK"
+            BUILD_APK="$SIGNED_APK"
+          fi
+          if [ -f "$BUILD_APK" ]; then
+            VERSION_SHORT="${VERSION#Muse }"
+            rm -f module/omnicam-muse-*.apk
+            cp "$BUILD_APK" "module/omnicam-muse-${VERSION_SHORT}.apk"
+            python tools/zip_module.py module "OmniCam-Muse-${VERSION_SHORT}-KSU.zip"
+          else
+            echo "No APK found to package"
+          fi
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnicam-muse-apk
+          path: app/build/outputs/apk/release/
+          if-no-files-found: warn
+
+      - name: Upload KSU module
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnicam-muse-ksu-module
+          path: OmniCam-Muse-*-KSU.zip
+          if-no-files-found: warn
