@@ -2544,14 +2544,17 @@
   "FilterPresenter.styleMode": {
    "kind": "method",
    "in": "@FilterPresenter",
-   "name": "O3",
+   "name": "N2",
    "params": [],
-   "ret": "boolean"
+   "ret": "boolean",
+   "strings": [
+    "com.oplus.feature.effect.style.support"
+   ]
   },
   "FilterPresenter.styleTarget": {
    "kind": "field",
    "in": "@FilterPresenter",
-   "name": "t1",
+   "name": "V0",
    "type": "int"
   },
   "FilterPresenter.paletteList": {
@@ -2563,6 +2566,7 @@
   "FilterPresenter.clampStyle": {
    "kind": "method",
    "in": "@FilterPresenter",
+   "name": "x1",
    "params": [
     "int",
     "int"
