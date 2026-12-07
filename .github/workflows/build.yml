@@ -3,7 +3,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [ ci/add-build-workflow ]
+    branches: [ ci/add-build-workflow, release ]
 
 jobs:
   build:
