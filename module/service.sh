@@ -212,3 +212,9 @@ chown -R "$APP_UID:$APP_UID" "$CAM_ML"
 find "$CAM_ML" -type f -exec chmod 0644 {} \;
 find "$CAM_ML" -type d -exec chmod 0755 {} \;
 restorecon -R "$CAM_ML"
+
+# This device's KSU post-fs-data script chain is broken (SusFS kernel
+# module interference), so re-establish the /odm binds here: service.sh
+# runs at every boot-completed. post-fs-data.sh is idempotent (it
+# unmounts stale binds first).
+sh "$MODDIR/post-fs-data.sh"
