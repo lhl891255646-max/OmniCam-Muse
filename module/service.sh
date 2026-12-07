@@ -218,4 +218,12 @@ restorecon -R "$CAM_ML"
 # runs at every boot-completed. post-fs-data.sh is idempotent (it
 # unmounts stale binds first).
 sh "$MODDIR/post-fs-data.sh"
-sh "$MODDIR/post-mount.sh"
+# bind the library this device has (X9/X10 backends are PMA110-only)
+for LIB in libBasicTonePhoto.so; do
+    S="$MODDIR/system/odm/lib64/$LIB"
+    T="/odm/lib64/$LIB"
+    [ -f "$S" ] && [ -f "$T" ] || continue
+    chown root:root "$S"; chmod 0644 "$S"
+    toybox chcon u:object_r:same_process_hal_file:s0 "$S" 2>/dev/null || true
+    mount --bind "$S" "$T"
+done
