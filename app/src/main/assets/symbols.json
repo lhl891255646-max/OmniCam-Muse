@@ -1099,6 +1099,7 @@
   "FilterPresenter.previewRequest": {
    "kind": "method",
    "in": "@FilterPresenter",
+   "name": "u2",
    "params": [],
    "ret": "com.oplus.camera.filter.texturepreview.TexturePreviewRequest"
   },
@@ -2505,7 +2506,7 @@
   },
   "FilterMenuHolder": {
    "kind": "class",
-   "typeOf": "@FilterPresenter.menus"
+   "name": "cg.m"
   },
   "FilterMenuHolder.menu": {
    "kind": "method",
