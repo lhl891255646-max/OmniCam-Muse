@@ -217,6 +217,14 @@ restorecon -R "$CAM_ML"
 # module interference), so re-establish the /odm binds here: service.sh
 # runs at every boot-completed. post-fs-data.sh is idempotent (it
 # unmounts stale binds first).
+# adapted feature config (OnePlus 15 base + gr/retro mode entries)
+FS="$MODDIR/payload/camera_unit_feature_config.protobuf"
+FT="/odm/etc/camera/config/camera_unit_feature_config.protobuf"
+[ -f "$FS" ] && [ -f "$FT" ] || exit 0
+chown root:root "$FS"; chmod 0644 "$FS"
+toybox chcon u:object_r:vendor_configs_file:s0 "$FS" 2>/dev/null || true
+mount --bind "$FS" "$FT"
+
 # adapted camera_unit_config only (PMA110 configs verified lethal on this device)
 S="$MODDIR/payload/camera_unit_config"
 T="/odm/etc/camera/config/camera_unit_config"
