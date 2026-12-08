@@ -232,6 +232,16 @@ T="/odm/etc/camera/config/camera_unit_config"
 chown root:root "$S"; chmod 0644 "$S"
 toybox chcon u:object_r:vendor_configs_file:s0 "$S" 2>/dev/null || true
 mount --bind "$S" "$T"
+
+# oplus vendor-tag configs (palette feature flags, basic-tone switches, capture decisions)
+for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config; do
+    S="$MODDIR/payload/$CFG"
+    T="/odm/etc/camera/config/$CFG"
+    [ -f "$S" ] && [ -f "$T" ] || continue
+    chown root:root "$S"; chmod 0644 "$S"
+    toybox chcon u:object_r:vendor_configs_file:s0 "$S" 2>/dev/null || true
+    mount --bind "$S" "$T"
+done
 # bind the library this device has (X9/X10 backends are PMA110-only)
 for LIB in libBasicTonePhoto.so libAlgoInterface.so; do
     S="$MODDIR/system/odm/lib64/$LIB"
