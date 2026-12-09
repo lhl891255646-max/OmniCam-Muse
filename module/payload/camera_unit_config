@@ -662,7 +662,7 @@
         "capture_meta": "rear_sat"
       },
       {
-        "preview": "var_camera"
+        "preview": "rear_sat"
       },
       {
         "raw16_output": "rear_sat"
