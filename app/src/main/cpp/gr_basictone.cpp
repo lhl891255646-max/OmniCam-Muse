@@ -75,10 +75,15 @@ thread_local bool activeMaster = false;
 thread_local std::string activeMasterDir;
 
 bool isGrFrame(void *frame) {
-    if (!getSettingInt) return false;
-    void *settings = *reinterpret_cast<void **>(static_cast<char *>(frame) + 0x8110);
-    if (!settings) return false;
-    return getSettingInt(settings, &kGrSizeKey, 0) == 63;
+    // The frame carries its camera mode at +0x18; the settings table lookup this used to do went
+    // through an offset that is not a function on this build.
+    uint32_t mode = *reinterpret_cast<uint32_t *>(static_cast<char *>(frame) + 0x18);
+    static uint32_t lastReported = 0xFFFFFFFFu;
+    if (mode != lastReported) {
+        lastReported = mode;
+        __android_log_print(ANDROID_LOG_INFO, kTag, "frame mode=%u", mode);
+    }
+    return mode == kGrCaptureMode;
 }
 
 void getLmtParams(void *parameters, void *frame, int stage) {
