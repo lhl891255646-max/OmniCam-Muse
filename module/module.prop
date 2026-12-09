@@ -1,6 +1,6 @@
 id=ricoh_pop_x9u
 name=OmniCam Muse
-version=Muse 1.2.2
-versionCode=122
+version=Muse 1.2.3
+versionCode=123
 author=local-port
-description=Muse for OnePlus 15 (PLK110), camera 7.006.295: GR, palette, master filters. Patched engine library, stock-based configs, POP removed.
+description=Muse for OnePlus 15 (PLK110), camera 7.006.295: GR, palette, master filters. Fixes the capture crash with the palette open.
