@@ -22,8 +22,7 @@
       "slowvideo_mode",
       "long_exposure_mode",
       "under_water_mode",
-      "gr_mode",
-      "retro_camera_mode"
+      "gr_mode"
     ],
     "rear_main": [
       "video_mode",
@@ -40,8 +39,7 @@
       "long_exposure_mode",
       "high_pixel_mode",
       "under_water_mode",
-      "gr_mode",
-      "retro_camera_mode"
+      "gr_mode"
     ],
     "rear_tele": [
       "video_mode",
@@ -50,8 +48,7 @@
       "movie_mode",
       "slowvideo_mode",
       "photo_mode",
-      "gr_mode",
-      "retro_camera_mode"
+      "gr_mode"
     ],
     "front_main": [
       "video_mode",
@@ -72,8 +69,7 @@
       "night_mode",
       "fastvideo_mode",
       "professional_mode",
-      "gr_mode",
-      "retro_camera_mode"
+      "gr_mode"
     ],
     "rear_main_front_main": [
       "multi_camera_mode"
@@ -184,8 +180,7 @@
     "high_pixel_mode": "8001",
     "tilt_shift_mode": "8001",
     "under_water_mode": "80AD",
-    "gr_mode": "8009",
-    "retro_camera_mode": "8001"
+    "gr_mode": "8009"
   },
   "usecase_info": {
     "sat_photo_case": [
@@ -976,6 +971,162 @@
       {
         "capture_raw16_cs": "rear_sat"
       }
+    ],
+    "portrait_bokeh_3dol_case": [
+      {
+        "capture_meta": "rear_main"
+      },
+      {
+        "preview": "rear_main"
+      },
+      {
+        "preview": "rear_wide"
+      },
+      {
+        "raw_output": "rear_main"
+      },
+      {
+        "raw_output": "rear_wide"
+      },
+      {
+        "capture_raw10_dol": "rear_main"
+      },
+      {
+        "capture_raw10_3dol": "rear_main"
+      },
+      {
+        "capture_raw16_cs": "rear_sat"
+      }
+    ],
+    "telephoto_capture_case": [
+      {
+        "preview": "rear_tele"
+      },
+      {
+        "raw_output": "var_camera"
+      },
+      {
+        "capture_yuv": "var_camera"
+      },
+      {
+        "capture_raw10_dol": "var_camera"
+      },
+      {
+        "preview_in_preview": "var_camera"
+      },
+      {
+        "raw10_high_output": "var_camera"
+      }
+    ],
+    "telephoto_video_case": [
+      {
+        "preview": "var_camera"
+      },
+      {
+        "capture": "var_camera"
+      },
+      {
+        "video_recorder": "var_camera"
+      },
+      {
+        "preview_in_preview": "var_camera"
+      },
+      {
+        "preview_frame": "var_camera"
+      }
+    ],
+    "gr_mode_case": [
+      {
+        "capture_meta": "var_camera"
+      },
+      {
+        "preview": "var_camera"
+      },
+      {
+        "raw_output": "rear_main"
+      },
+      {
+        "raw_output": "rear_wide"
+      },
+      {
+        "raw_output": "rear_tele"
+      },
+      {
+        "capture_raw10_dol": "rear_main"
+      },
+      {
+        "capture_raw10_dol": "rear_wide"
+      },
+      {
+        "capture_raw10_dol": "rear_tele"
+      },
+      {
+        "capture_raw10_3dol": "rear_main"
+      },
+      {
+        "preview_in_preview": "rear_sat"
+      }
+    ],
+    "gr_mode_hq_raw_case": [
+      {
+        "capture_meta": "var_camera"
+      },
+      {
+        "preview": "rear_sat"
+      },
+      {
+        "capture_raw10_fullsize": "rear_main"
+      },
+      {
+        "capture_raw10_fullsize": "rear_wide"
+      },
+      {
+        "capture_raw10_fullsize": "rear_tele"
+      },
+      {
+        "raw_output": "rear_main"
+      },
+      {
+        "raw_output": "rear_wide"
+      },
+      {
+        "raw_output": "rear_tele"
+      },
+      {
+        "capture_raw10_dol": "rear_main"
+      },
+      {
+        "capture_raw10_dol": "rear_wide"
+      },
+      {
+        "capture_raw10_dol": "rear_tele"
+      },
+      {
+        "capture_raw10_3dol": "rear_main"
+      },
+      {
+        "preview_in_preview": "rear_sat"
+      }
+    ],
+    "front_high_pixel_case": [
+      {
+        "preview": "front_main"
+      },
+      {
+        "capture_raw10_fullsize": "front_main"
+      },
+      {
+        "raw_output": "front_main"
+      },
+      {
+        "capture_yuv": "front_main"
+      },
+      {
+        "capture_yuv_mfnr": "front_main"
+      },
+      {
+        "capture_raw10_dol": "front_main"
+      }
     ]
   },
   "dng_description": {
@@ -1435,20 +1586,6 @@
       }
     },
     "gr_mode": {
-      "rear_wide": {
-        "2dol": "2"
-      },
-      "rear_main": {
-        "2dol": "2"
-      },
-      "rear_tele": {
-        "2dol": "2"
-      },
-      "rear_sat": {
-        "2dol": "2"
-      }
-    },
-    "retro_camera_mode": {
       "rear_wide": {
         "2dol": "2"
       },
