@@ -24,6 +24,7 @@ import local.jiege.hook.masterlut.MasterLutSlots;
 import local.jiege.hook.modestate.ModeStateSplit;
 import local.jiege.hook.natural.NaturalMode;
 import local.jiege.hook.palette.GalleryColorPalette;
+import local.jiege.hook.palette.PaletteDiagnostics;
 import local.jiege.hook.pop.PopPort;
 import local.jiege.hook.seamless.SeamlessBlurGuard;
 import local.jiege.hook.shutter.CameraSoundForced;
@@ -132,6 +133,7 @@ public final class ModuleEntry implements IXposedHookLoadPackage, IXposedHookZyg
             SoftLight.installCamera(classLoader);
             MasterLutSlots.installCamera(classLoader);
             MasterContrast.installCamera(classLoader);
+            PaletteDiagnostics.installCamera(classLoader);
         }
     }
 }
