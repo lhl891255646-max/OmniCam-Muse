@@ -3,6 +3,24 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+/** Reads `versionCode` from module/module.prop, the same file the KernelSU module ships. */
+fun moduleVersionCode(): Int {
+    val prop = rootProject.file("module/module.prop")
+    if (!prop.isFile) return 1
+    val line = prop.readLines().firstOrNull { it.startsWith("versionCode=") }
+        ?: return 1
+    return line.removePrefix("versionCode=").trim().toIntOrNull() ?: 1
+}
+
+/** Reads `version` from module/module.prop, dropping the leading "Muse " for the app label. */
+fun moduleVersionName(): String {
+    val prop = rootProject.file("module/module.prop")
+    if (!prop.isFile) return "0.0.0"
+    val line = prop.readLines().firstOrNull { it.startsWith("version=") }
+        ?: return "0.0.0"
+    return line.removePrefix("version=").trim().removePrefix("Muse ").ifEmpty { "0.0.0" }
+}
+
 android {
     namespace = "local.jiege.camera"
     compileSdk = 37
@@ -12,8 +30,10 @@ android {
         applicationId = "local.jiege.camera"
         minSdk = 28
         targetSdk = 35
-        versionCode = 444
-        versionName = "Muse 4.4.4"
+        // The module zip and the settings app must report the same version, so both read
+        // module/module.prop. Bump that one file and everything follows.
+        versionCode = moduleVersionCode()
+        versionName = moduleVersionName()
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild {
             cmake { arguments += listOf("-DANDROID_STL=c++_static") }
