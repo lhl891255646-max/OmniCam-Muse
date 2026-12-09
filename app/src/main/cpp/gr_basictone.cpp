@@ -33,6 +33,23 @@ struct alignas(8) SettingKey {
 };
 const SettingKey kGrSizeKey = {28, "gr_effect_size"};
 
+/**
+ * The setting accessor is taken by offset because it is not exported. An offset copied from another
+ * firmware build can point at anything, so the target is checked before use: a function starts with
+ * paciasp (0xD503233F) or a stack allocation (stp/stp/pre-index sub) rather than with a branch.
+ */
+bool looksLikeFunction(const void *address) {
+    if (!address) return false;
+    const uint32_t word = *reinterpret_cast<const uint32_t *>(address);
+    // paciasp
+    if (word == 0xD503233Fu) return true;
+    // Any stp xN, xM, [sp, ...] form: 0xA9xxxxxx
+    if ((word & 0xFFC00000u) == 0xA9800000u) return true;
+    // sub sp, sp, #imm
+    if ((word & 0xFF8003FFu) == 0xD10003FFu) return true;
+    return false;
+}
+
 int (*getSettingInt)(void *settings, const void *key, int fallback);
 void (*originalGetLmtParams)(void *, void *, int);
 void (*originalGetVigParams)(void *, void *, void *);
@@ -58,7 +75,9 @@ thread_local bool activeMaster = false;
 thread_local std::string activeMasterDir;
 
 bool isGrFrame(void *frame) {
+    if (!getSettingInt) return false;
     void *settings = *reinterpret_cast<void **>(static_cast<char *>(frame) + 0x8110);
+    if (!settings) return false;
     return getSettingInt(settings, &kGrSizeKey, 0) == 63;
 }
 
@@ -174,9 +193,15 @@ void hookAlgoInterface(HookFunction hook, void *handle) {
     Dl_info info{};
     void *lmtAddress = dlsym(handle, lmtSymbol);
     if (!lmtAddress || !dladdr(lmtAddress, &info)) return;
-    // Same setting accessor that getLmtParamsV1 calls at 0x2035b78.
-    getSettingInt = reinterpret_cast<decltype(getSettingInt)>(
-        static_cast<char *>(info.dli_fbase) + 0x150cdd0);
+    // The setting accessor is not exported, so it is taken by offset. 0x150cdd0 is the Find X9
+    // Ultra value; on this build it lands inside a jump table, so the target must prove itself.
+    void *accessor = static_cast<char *>(info.dli_fbase) + 0x150cdd0;
+    if (looksLikeFunction(accessor)) {
+        getSettingInt = reinterpret_cast<decltype(getSettingInt)>(accessor);
+    } else {
+        __android_log_print(ANDROID_LOG_WARN, kTag,
+                            "setting accessor at 0x150cdd0 is not a function, GR size check off");
+    }
     hookExport(hook, handle, lmtSymbol, reinterpret_cast<void *>(getLmtParams),
                reinterpret_cast<void **>(&originalGetLmtParams), kTag);
     filterProcessV1 = reinterpret_cast<decltype(filterProcessV1)>(
