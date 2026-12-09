@@ -2499,11 +2499,11 @@
   "FilterPresenter.menus": {
    "kind": "field",
    "in": "@FilterPresenter",
-   "name": "f186b"
+   "name": "c"
   },
   "FilterMenuHolder": {
    "kind": "class",
-   "name": "cg.l"
+   "typeOf": "@FilterPresenter.menus"
   },
   "FilterMenuHolder.menu": {
    "kind": "method",
