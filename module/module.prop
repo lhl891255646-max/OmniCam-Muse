@@ -1,6 +1,6 @@
 id=ricoh_pop_x9u
 name=OmniCam Muse
-version=Muse 1.0.0
-versionCode=100
+version=Muse 1.0.1
+versionCode=101
 author=local-port
 description=RICOH GR, POP, X10 and master filter features ported to OnePlus 15 (PLK110), camera 7.006.295, with a settings app.
