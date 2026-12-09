@@ -477,9 +477,12 @@
   "CaptureParams.refreshEffectEntry": {
    "kind": "method",
    "in": "@CaptureParams",
-   "name": "Q3",
    "params": [],
-   "ret": "void"
+   "ret": "void",
+   "strings": [
+    "vibe",
+    "professional"
+   ]
   },
   "CaptureParams.menuClick": {
    "kind": "method",
@@ -1750,9 +1753,11 @@
   "Zoom.fadeLabels": {
    "kind": "method",
    "in": "com.oplus.camera.feature.zoom.view.ZoomSeekBar",
-   "name": "b",
    "params": [],
-   "ret": "void"
+   "ret": "void",
+   "invokes": [
+    "Lua/o;->W4(Z)V"
+   ]
   },
   "ZoomBase.fadeLabels": {
    "kind": "method",
