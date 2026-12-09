@@ -1,6 +1,9 @@
 #!/system/bin/sh
 
 MODDIR=${0%/*}
+BB=/data/adb/ksu/bin/busybox
+[ -x "$BB" ] || BB=/data/adb/magisk/busybox
+[ -x "$BB" ] || BB=busybox
 PREF_DIR=/data/user/0/com.oplus.camera/shared_prefs
 PREF_FILE="$PREF_DIR/override_config_data.xml"
 APP=/data/user/0/com.oplus.camera
@@ -8,9 +11,15 @@ OUT=$APP/files/ricoh_gr/lmt
 GR_AVAILABLE='0.6(14),1(23),2(47),3(70),6(139),10(230)'
 GR_MARKED='1.2173913(28),1.7391304(40)'
 
-until [ -d "$APP" ]; do
+# Wait for the camera data dir, but never block the rest of this script.
+WAIT=0
+while [ ! -d "$APP" ] && [ "$WAIT" -lt 60 ]; do
     sleep 1
+    WAIT=$((WAIT + 1))
 done
+if [ ! -d "$APP" ]; then
+    echo "camera data dir missing after 60s, continuing" >&2
+fi
 
 # Get camera UID from packages.list (stat on data dir can return 0 if dir is root-owned)
 APP_UID=$(awk -v p="com.oplus.camera" '$1 == p { print $2; exit }' /data/system/packages.list 2>/dev/null)
@@ -154,9 +163,15 @@ find "$FACE_DIR" -type f -exec chmod 0644 {} \;
 restorecon -R "$FACE_DIR" 2>/dev/null || true
 
 GALLERY=/data/user/0/com.coloros.gallery3d
-until [ -d "$GALLERY" ]; do
+WAIT=0
+while [ ! -d "$GALLERY" ] && [ "$WAIT" -lt 60 ]; do
     sleep 1
+    WAIT=$((WAIT + 1))
 done
+if [ ! -d "$GALLERY" ]; then
+    echo "gallery data dir missing after 60s, skipping gallery setup" >&2
+    exit 0
+fi
 GALLERY_UID=$(stat -c %u "$GALLERY")
 GALLERY_PREF="$GALLERY/shared_prefs/business_featureSwitch_config.xml"
 WAIT=0
@@ -228,7 +243,7 @@ FT="/odm/etc/camera/config/camera_unit_feature_config.protobuf"
 [ -f "$FS" ] && [ -f "$FT" ] || continue
 chown root:root "$FS"; chmod 0644 "$FS"
 toybox chcon u:object_r:vendor_configs_file:s0 "$FS" 2>/dev/null || true
-mount --bind "$FS" "$FT"
+$BB mount --bind "$FS" "$FT"
 
 # adapted camera_unit_config only (PMA110 configs verified lethal on this device)
 S="$MODDIR/payload/camera_unit_config"
@@ -236,7 +251,7 @@ T="/odm/etc/camera/config/camera_unit_config"
 [ -f "$S" ] && [ -f "$T" ] || continue
 chown root:root "$S"; chmod 0644 "$S"
 toybox chcon u:object_r:vendor_configs_file:s0 "$S" 2>/dev/null || true
-mount --bind "$S" "$T"
+$BB mount --bind "$S" "$T"
 
 # oplus vendor-tag configs (palette feature flags, basic-tone switches, capture decisions)
 for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config; do
@@ -245,11 +260,11 @@ for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_
     [ -f "$S" ] && [ -f "$T" ] || continue
     chown root:root "$S"; chmod 0644 "$S"
     toybox chcon u:object_r:vendor_configs_file:s0 "$S" 2>/dev/null || true
-    mount --bind "$S" "$T"
+    $BB mount --bind "$S" "$T"
 done
 # meishe_lut and basictone directories (merged live + module files)
-mount --bind "$MODDIR/merged/meishe_lut" /odm/etc/camera/meishe_lut 2>/dev/null
-mount --bind "$MODDIR/merged/basictone" /odm/etc/camera/basictone 2>/dev/null
+$BB mount --bind "$MODDIR/merged/meishe_lut" /odm/etc/camera/meishe_lut 2>/dev/null
+$BB mount --bind "$MODDIR/merged/basictone" /odm/etc/camera/basictone 2>/dev/null
 # gamma configs
 for GAMMA in gamma_preview_sdr_conf.json gamma_quick_sdr_conf.json gamma_preview_hdr_conf.json; do
     S="$MODDIR/payload/$GAMMA";
@@ -263,7 +278,7 @@ for LIB in libBasicTonePhoto.so; do
     [ -f "$S" ] && [ -f "$T" ] || continue
     chown root:root "$S"; chmod 0644 "$S"
     toybox chcon u:object_r:same_process_hal_file:s0 "$S" 2>/dev/null || true
-    mount --bind "$S" "$T"
+    $BB mount --bind "$S" "$T"
 done
 
 # --- binds in zygote namespace (SusFS isolates app mount namespaces) ---
@@ -271,12 +286,12 @@ done
 # Do the same binds in zygote's namespace so camera inherits them.
 ZYGOTE_PIDS=$(ps -A 2>/dev/null | grep -i "zygote" | awk '{print $1}')
 for zpid in $ZYGOTE_PIDS; do
-    nsenter -t "$zpid" -m -- mount --bind "$MODDIR/payload/camera_unit_feature_config.protobuf" /odm/etc/camera/config/camera_unit_feature_config.protobuf 2>/dev/null
-    nsenter -t "$zpid" -m -- mount --bind "$MODDIR/payload/camera_unit_config" /odm/etc/camera/config/camera_unit_config 2>/dev/null
-    nsenter -t "$zpid" -m -- mount --bind "$MODDIR/merged/meishe_lut" /odm/etc/camera/meishe_lut 2>/dev/null
-    nsenter -t "$zpid" -m -- mount --bind "$MODDIR/merged/basictone" /odm/etc/camera/basictone 2>/dev/null
-    nsenter -t "$zpid" -m -- mount --bind "$MODDIR/system/odm/lib64/libBasicTonePhoto.so" /odm/lib64/libBasicTonePhoto.so 2>/dev/null
+    nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/payload/camera_unit_feature_config.protobuf" /odm/etc/camera/config/camera_unit_feature_config.protobuf 2>/dev/null
+    nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/payload/camera_unit_config" /odm/etc/camera/config/camera_unit_config 2>/dev/null
+    nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/merged/meishe_lut" /odm/etc/camera/meishe_lut 2>/dev/null
+    nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/merged/basictone" /odm/etc/camera/basictone 2>/dev/null
+    nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/system/odm/lib64/libBasicTonePhoto.so" /odm/lib64/libBasicTonePhoto.so 2>/dev/null
     for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config; do
-        nsenter -t "$zpid" -m -- mount --bind "$MODDIR/payload/$CFG" "/odm/etc/camera/config/$CFG" 2>/dev/null
+        nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/payload/$CFG" "/odm/etc/camera/config/$CFG" 2>/dev/null
     done
 done
