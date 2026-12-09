@@ -24,7 +24,7 @@ public final class VideoWatermarkGuard {
                 @Override protected void afterHookedMethod(MethodHookParam param) {
                     Object result = param.getResult();
                     if (result instanceof Bundle && ((Bundle) result).getByteArray("buffer") == null) {
-                        Log.i(TAG, "orientation " + param.args[0] + " has no watermark bitmap, recording without it");
+                        Log.i(TAG, "orientation " + param.args[1] + " has no watermark bitmap, recording without it");
                         param.setResult(null);
                     }
                 }

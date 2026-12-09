@@ -1623,13 +1623,14 @@
   },
   "WatermarkYuv.bundle": {
    "kind": "method",
+   "in": "dl.t",
+   "name": "c",
    "params": [
-    "int"
+    "zs.c",
+    "int",
+    "java.lang.String"
    ],
-   "ret": "android.os.Bundle",
-   "strings": [
-    "WatermarkYuvBufferHelpe"
-   ]
+   "ret": "android.os.Bundle"
   },
   "Preference.assignment": {
    "kind": "method",
@@ -2577,7 +2578,7 @@
   "FilterPresenter.storeStyle": {
    "kind": "method",
    "in": "@FilterPresenter",
-   "name": "p4",
+   "name": "j3",
    "params": [
     "int"
    ],
@@ -2618,12 +2619,9 @@
   "FilterPresenter.syncPalette": {
    "kind": "method",
    "in": "@FilterPresenter",
+   "name": "s1",
    "params": [],
-   "ret": "void",
-   "invokes": [
-    "@FilterPresenter.palette",
-    "@FilterMenuHolder.title"
-   ]
+   "ret": "void"
   },
   "StylePager": {
    "kind": "class",
@@ -2802,13 +2800,13 @@
   "Personalized.style": {
    "kind": "field",
    "in": "com.oplus.gallery.photoeditor.editingvvm.watermarkpersonalized.WatermarkPersonalizedEditSection",
-   "name": "g1",
+   "name": "Z0",
    "type": "java.lang.String"
   },
   "Personalized.labels": {
    "kind": "field",
    "in": "com.oplus.gallery.photoeditor.editingvvm.watermarkpersonalized.WatermarkPersonalizedEditSection",
-   "name": "Y0",
+   "name": "X0",
    "type": "java.util.List"
   },
   "Extend.parse": {

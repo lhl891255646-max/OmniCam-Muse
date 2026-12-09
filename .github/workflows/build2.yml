@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - oneplus15-port
+      - ci/plk110-symbols
 
 jobs:
   build:
