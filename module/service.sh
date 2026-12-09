@@ -48,7 +48,7 @@ set_config() {
     set_config com.oplus.camera.mode.data.db.version 102
 set_config com.oplus.available.gr.mode.zoomvalues "$GR_AVAILABLE"
 set_config com.oplus.gr.mode.marked.zoomvalues "$GR_MARKED"
-set_config com.oplus.camera.capture.hdr.cap.mode.value 'common,portrait,professional,night,highPixel,xpan,underWater,telephoto,retroCamera'
+set_config com.oplus.camera.capture.hdr.cap.mode.value 'common,portrait,professional,night,highPixel,xpan,underWater,telephoto'
 set_config com.oplus.camera.preview.hdr.cap.mode.value 'common,professional,night,highPixel,xpan,underWater,telephoto'
 set_config com.oplus.feature.quickmodeswitch.enable true
 
@@ -114,7 +114,7 @@ restorecon -R "$APP/files/jiege"
 # Stage POP before the gallery wait so camera resources are ready at startup.
 ASSET_DIR="$APP/files/pop_port"
 PLD_APP="$APP/files/odm/etc/camera/pld_watermark"
-set_config com.oplus.feature.retro.camera.support 1
+set_config com.oplus.feature.retro.camera.support 0
 # Flash brightness slider (柔和/反差); the camera drives it through com.oplus.flash.IntensityControl.
 set_config com.oplus.flashlevel.configurable.support 1
 set_config com.oplus.feature.tilt.shift.photo.support 1
@@ -294,4 +294,8 @@ for zpid in $ZYGOTE_PIDS; do
     for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config; do
         nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/payload/$CFG" "/odm/etc/camera/config/$CFG" 2>/dev/null
     done
+    # The patched engine library. Binding it in the init namespace is not enough: every app process
+    # forks from zygote, whose mount namespace does not contain a bind done after it started, so the
+    # camera kept loading the stock library. Bind it inside zygote's namespace as well.
+    nsenter -t "$zpid" -m -- $BB mount --bind         "$MODDIR/system/odm/lib64/libAlgoInterface.so" /odm/lib64/libAlgoInterface.so 2>/dev/null
 done
