@@ -3,6 +3,7 @@ package local.jiege.hook;
 import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.IXposedHookZygoteInit;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;
+import java.io.File;
 import local.jiege.hook.common.CameraLogMirror;
 import local.jiege.hook.common.Log;
 import local.jiege.hook.common.Symbols;
@@ -90,7 +91,11 @@ public final class ModuleEntry implements IXposedHookLoadPackage, IXposedHookZyg
                 UnmountedGuard.installGallery();
                 return;
             }
-            GalleryColorPalette.installGallery(classLoader);
+            // The gallery palette hook mismatches this gallery build and flattens photos to one
+            // colour; keep it off unless explicitly enabled (适配说明 D3).
+            if (new File("/data/adb/modules/ricoh_pop_x9u/enable_gallery_palette").exists()) {
+                GalleryColorPalette.installGallery(classLoader);
+            }
             GrPort.installGallery(classLoader);
             WatermarkSeriesUnlock.installGallery(classLoader);
             BatchWatermark.installGallery(classLoader);

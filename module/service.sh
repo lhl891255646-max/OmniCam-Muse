@@ -114,7 +114,7 @@ restorecon -R "$APP/files/jiege"
 # Stage POP before the gallery wait so camera resources are ready at startup.
 ASSET_DIR="$APP/files/pop_port"
 PLD_APP="$APP/files/odm/etc/camera/pld_watermark"
-set_config com.oplus.feature.retro.camera.support 0
+set_config com.oplus.feature.retro.camera.support 1
 # Flash brightness slider (柔和/反差); the camera drives it through com.oplus.flash.IntensityControl.
 set_config com.oplus.flashlevel.configurable.support 1
 set_config com.oplus.feature.tilt.shift.photo.support 1
@@ -295,8 +295,7 @@ for zpid in $ZYGOTE_PIDS; do
     for CFG in oplus_camera_aps_config; do
         nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/payload/$CFG" "/odm/etc/camera/config/$CFG" 2>/dev/null
     done
-    # The patched engine library. Binding it in the init namespace is not enough: every app process
-    # forks from zygote, whose mount namespace does not contain a bind done after it started, so the
-    # camera kept loading the stock library. Bind it inside zygote's namespace as well.
-    nsenter -t "$zpid" -m -- $BB mount --bind         "$MODDIR/system/odm/lib64/libAlgoInterface.so" /odm/lib64/libAlgoInterface.so 2>/dev/null
+    # PLK110 must keep its stock libAlgoInterface.so: a PMA110 build breaks the preview
+    # (SIGSEGV/SIGABRT in doHdrTransformRefProcess / AlgoCaptureProcessDataInfo).
+
 done

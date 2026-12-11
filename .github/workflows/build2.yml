@@ -14,31 +14,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Expand the patched native library
-        run: |
-          set -e
-          GZ=module/system/odm/lib64/libAlgoInterface.so.gz
-          OUT=module/system/odm/lib64/libAlgoInterface.so
-          if [ -f "$GZ" ]; then
-            # The uncompressed library is 75 MB and cannot go through the git blob API, so it is
-            # stored gzipped and expanded here, before the module zip is assembled.
-            gunzip -c "$GZ" > "$OUT"
-            ls -l "$OUT"
-            md5sum "$OUT"
-            # A byte-for-byte match proves the stored copy is the intended patched build.
-            EXPECT=fd863a6208396279e54932d7b4b6a099
-            ACTUAL=$(md5sum "$OUT" | cut -d' ' -f1)
-            if [ "$ACTUAL" != "$EXPECT" ]; then
-              echo "library md5 $ACTUAL does not match $EXPECT" >&2
-              exit 1
-            fi
-            echo "library verified"
-            # The gz is only a transport container; keep it out of the module zip.
-            rm -f "$GZ"
-          else
-            echo "no compressed library present, keeping the checked-in one"
-          fi
-
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:

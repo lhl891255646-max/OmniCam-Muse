@@ -22,7 +22,8 @@
       "slowvideo_mode",
       "long_exposure_mode",
       "under_water_mode",
-      "gr_mode"
+      "gr_mode",
+      "retro_camera_mode"
     ],
     "rear_main": [
       "video_mode",
@@ -39,7 +40,8 @@
       "long_exposure_mode",
       "high_pixel_mode",
       "under_water_mode",
-      "gr_mode"
+      "gr_mode",
+      "retro_camera_mode"
     ],
     "rear_tele": [
       "video_mode",
@@ -48,7 +50,8 @@
       "movie_mode",
       "slowvideo_mode",
       "photo_mode",
-      "gr_mode"
+      "gr_mode",
+      "retro_camera_mode"
     ],
     "front_main": [
       "video_mode",
@@ -58,7 +61,8 @@
       "fastvideo_mode",
       "id_photo_mode",
       "night_mode",
-      "panorama_mode"
+      "panorama_mode",
+      "retro_camera_mode"
     ],
     "rear_sat": [
       "video_mode",
@@ -69,10 +73,12 @@
       "night_mode",
       "fastvideo_mode",
       "professional_mode",
-      "gr_mode"
+      "gr_mode",
+      "retro_camera_mode"
     ],
     "rear_main_front_main": [
-      "multi_camera_mode"
+      "multi_camera_mode",
+      "retro_camera_mode"
     ]
   },
   "device_info": {
@@ -155,6 +161,11 @@
       "aiHighPixel": {
         "on": "8001"
       }
+    },
+    "retro_camera_mode": {
+      "retro_professional": {
+        "on": "8009"
+      }
     }
   },
   "mode_operation_mode": {
@@ -180,7 +191,8 @@
     "high_pixel_mode": "8001",
     "tilt_shift_mode": "8001",
     "under_water_mode": "80AD",
-    "gr_mode": "8009"
+    "gr_mode": "8009",
+    "retro_camera_mode": "8001"
   },
   "usecase_info": {
     "sat_photo_case": [
@@ -1127,6 +1139,35 @@
       {
         "capture_raw10_dol": "front_main"
       }
+    ],
+    "retro_camera_case": [
+      {
+        "capture_meta": "rear_sat"
+      },
+      {
+        "preview": "rear_sat"
+      },
+      {
+        "raw_output": "rear_sat"
+      },
+      {
+        "capture_yuv": "rear_main"
+      },
+      {
+        "capture_yuv": "rear_wide"
+      },
+      {
+        "capture_yuv": "rear_tele"
+      },
+      {
+        "preview_in_preview": "rear_sat"
+      },
+      {
+        "capture_raw10_dol": "rear_sat"
+      },
+      {
+        "capture_raw10_fullsize": "rear_sat"
+      }
     ]
   },
   "dng_description": {
@@ -1501,6 +1542,11 @@
       "motion_enable",
       "Boolean",
       "3"
+    ],
+    "com.oplus.configure.retro.professional.enable": [
+      "retro_professional",
+      "String",
+      "3"
     ]
   },
   "vendor_tag_type_values": {
@@ -1586,6 +1632,20 @@
       }
     },
     "gr_mode": {
+      "rear_wide": {
+        "2dol": "2"
+      },
+      "rear_main": {
+        "2dol": "2"
+      },
+      "rear_tele": {
+        "2dol": "2"
+      },
+      "rear_sat": {
+        "2dol": "2"
+      }
+    },
+    "retro_camera_mode": {
       "rear_wide": {
         "2dol": "2"
       },

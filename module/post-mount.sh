@@ -28,6 +28,6 @@ bind_library() {
 # libBasicTonePhoto.so is the 8 KB router stub and is byte-identical to the stock file on this
 # device, so binding it changes nothing. The X9/X10 backends do not exist here.
 bind_library libBasicTonePhoto.so
-bind_library libAlgoInterface.so
+# libAlgoInterface.so is deliberately NOT bound: PLK110 must keep its stock engine library.
 
 exit 0

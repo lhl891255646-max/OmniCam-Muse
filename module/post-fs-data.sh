@@ -133,23 +133,7 @@ elif [ -f "$HWCFG" ]; then
         log "pro video isz skipped, patched rows=$COUNT (expected 16)"
     fi
 fi
-# The patched engine library is bound here rather than in post-mount.sh: zygote has not started
-# at this stage, so every app process inherits the mount. Binding it later (post-mount, service)
-# only affects the process that performs the mount, which is why the camera kept loading the
-# stock library even though /odm showed the patched file for root.
-LIB_SRC="$MODDIR/system/odm/lib64/libAlgoInterface.so"
-LIB_DST="/odm/lib64/libAlgoInterface.so"
-if [ -f "$LIB_SRC" ] && [ -f "$LIB_DST" ]; then
-    chown root:root "$LIB_SRC"
-    chmod 0644 "$LIB_SRC"
-    chcon u:object_r:same_process_hal_file:s0 "$LIB_SRC" 2>/dev/null || true
-    if mount --bind "$LIB_SRC" "$LIB_DST" >> "$LOG" 2>&1; then
-        log "engine lib bind ok $LIB_DST"
-    else
-        log "engine lib bind FAIL $LIB_DST"
-    fi
-else
-    log "engine lib missing, skipped"
-fi
+# PLK110 must keep its stock libAlgoInterface.so: a PMA110 build breaks the preview
+# (SIGSEGV/SIGABRT in doHdrTransformRefProcess / AlgoCaptureProcessDataInfo).
 
 log "end"
