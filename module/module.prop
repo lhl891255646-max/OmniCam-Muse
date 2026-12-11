@@ -1,6 +1,6 @@
 id=ricoh_pop_x9u
 name=OmniCam Muse
-version=Muse 1.2.7
-versionCode=127
+version=Muse 1.2.8
+versionCode=128
 author=local-port
 description=Muse for OnePlus 15 (PLK110), camera 7.006.295: GR, palette, master filters. GR frame test uses the frame mode field.

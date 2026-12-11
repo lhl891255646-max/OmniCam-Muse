@@ -8,6 +8,8 @@ import local.jiege.hook.common.Diagnostics;
 import local.jiege.hook.common.Log;
 import local.jiege.hook.common.Symbols;
 
+import java.io.File;
+
 /**
  * The camera without the module's /odm files: KernelSU 卸载模块 for the camera, enforced for every
  * app when Zygisk Next's denylist is on (the 10007 ad-block module turns it on at each boot).
@@ -27,10 +29,14 @@ public final class UnmountedGuard {
 
     public static boolean filesMounted() {
         try {
-            return Os.stat(FEATURE_CONFIG).st_dev != Os.stat("/odm/etc/camera/config").st_dev;
-        } catch (Exception error) {
-            return false;
+            if (Os.stat(FEATURE_CONFIG).st_dev != Os.stat("/odm/etc/camera/config").st_dev) {
+                return true;
+            }
+        } catch (Exception ignored) {
         }
+        // Some app processes fork from app zygotes service.sh never binds, so they stat the stock
+        // feature config although the module is mounted; the module marker decides for them.
+        return new File("/data/adb/modules/ricoh_pop_x9u/module.prop").exists();
     }
 
     /**
