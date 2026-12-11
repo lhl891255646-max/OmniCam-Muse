@@ -253,8 +253,9 @@ chown root:root "$S"; chmod 0644 "$S"
 toybox chcon u:object_r:vendor_configs_file:s0 "$S" 2>/dev/null || true
 $BB mount --bind "$S" "$T"
 
-# oplus vendor-tag configs (palette feature flags, basic-tone switches, capture decisions)
-for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config; do
+# oplus_camera_config / algo_switch are JSON in payload but protobuf on PLK110 (unparseable, stalls
+# the camera); only aps matches the device stock and is safe to bind.
+for CFG in oplus_camera_aps_config; do
     S="$MODDIR/payload/$CFG"
     T="/odm/etc/camera/config/$CFG"
     [ -f "$S" ] && [ -f "$T" ] || continue
@@ -291,7 +292,7 @@ for zpid in $ZYGOTE_PIDS; do
     nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/merged/meishe_lut" /odm/etc/camera/meishe_lut 2>/dev/null
     nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/merged/basictone" /odm/etc/camera/basictone 2>/dev/null
     nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/system/odm/lib64/libBasicTonePhoto.so" /odm/lib64/libBasicTonePhoto.so 2>/dev/null
-    for CFG in oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config; do
+    for CFG in oplus_camera_aps_config; do
         nsenter -t "$zpid" -m -- $BB mount --bind "$MODDIR/payload/$CFG" "/odm/etc/camera/config/$CFG" 2>/dev/null
     done
     # The patched engine library. Binding it in the init namespace is not enough: every app process

@@ -64,9 +64,12 @@ for TARGET in $(awk -v root="${MODDIR#/data}/" 'index($4, root) == 1 && index($5
     umount -l "$TARGET" >> "$LOG" 2>&1 || exit 1
 done
 
-for NAME in camera_unit_config camera_unit_feature_config.protobuf oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config oplus_camera_preview_decision_config.json; do
+# PLK110 stores oplus_camera_config / algo_switch / preview_decision as protobuf; the JSON
+# copies in payload cannot be parsed there and stall the camera. Keep the stock protobuf files.
+for NAME in camera_unit_config camera_unit_feature_config.protobuf oplus_camera_aps_config; do
     bind_file "$MODDIR/payload/$NAME" "/odm/etc/camera/config/$NAME"
 done
+log "skipped JSON-over-protobuf configs: oplus_camera_config algo_switch preview_decision"
 # PLK110's audioserver repeatedly restarts when this XML is replaced, causing the
 # second-screen stall. Keep the stock audio policy volumes on this device.
 log "audio_policy_volumes.xml skipped: PLK110 audioserver regression"
