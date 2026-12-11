@@ -67,8 +67,9 @@ done
 for NAME in camera_unit_config camera_unit_feature_config.protobuf oplus_camera_config oplus_camera_algo_switch_config oplus_camera_aps_config oplus_camera_preview_decision_config.json; do
     bind_file "$MODDIR/payload/$NAME" "/odm/etc/camera/config/$NAME"
 done
-# Forced shutter sound stream at the system volume curve (see tools/patch_audio_volumes.py).
-bind_file "$MODDIR/payload/audio_policy_volumes.xml" /odm/etc/audio/audio_policy_volumes.xml
+# PLK110's audioserver repeatedly restarts when this XML is replaced, causing the
+# second-screen stall. Keep the stock audio policy volumes on this device.
+log "audio_policy_volumes.xml skipped: PLK110 audioserver regression"
 
 bind_merged_dir /odm/etc/camera/meishe_lut "$MODDIR/payload/meishe_lut" "$MODDIR/merged/meishe_lut" /odm/etc/camera/meishe_lut
 
